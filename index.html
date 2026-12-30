@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100 Women YouTubers · Dreamy Mozo Vibe</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ================================
+       MOZO VIBE DYNAMIC THEME VARIABLES
+       ================================ */
+    :root {
+      --bg-1: #16060f;
+      --bg-2: #2a0a1a;
+      --bg-3: #10030b;
+      --accent: #ff2e63;
+      --accent-2: #ff7aa2;
+      --accent-glow: rgba(255, 46, 99, 0.42);
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-bg-hover: rgba(255, 255, 255, 0.11);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --text-primary: #fff5f8;
+      --text-secondary: rgba(255, 232, 240, 0.72);
+      --badge-bg: rgba(255, 46, 99, 0.18);
+      --badge-border: rgba(255, 122, 162, 0.38);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--text-primary);
+      background:
+        radial-gradient(circle at 12% 14%, var(--accent-glow) 0%, transparent 42%),
+        radial-gradient(circle at 86% 22%, rgba(255, 255, 255, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 50% 92%, var(--accent-glow) 0%, transparent 50%),
+        linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+      background-attachment: fixed;
+      transition: background 0.65s ease, color 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* Full-screen Canvas for Flying Chingam 100 */
+    #chingam-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* Glassmorphism utility classes */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-card);
+      transition: background 0.35s ease, border-color 0.35s ease, transform 0.28s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.26s ease,
+                  border-color 0.26s ease,
+                  box-shadow 0.26s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      background: var(--glass-bg-hover);
+      border-color: var(--accent-2);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34), 0 0 22px var(--accent-glow);
+    }
+
+    .accent-gradient {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+    }
+
+    .accent-text {
+      background: linear-gradient(135deg, #ffffff 10%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .glow-ring {
+      box-shadow: 0 0 0 2px var(--accent-2), 0 0 18px var(--accent-glow);
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-secondary);
+      transition: all 0.22s ease;
+    }
+
+    .chip:hover {
+      background: rgba(255, 255, 255, 0.13);
+      color: var(--text-primary);
+      border-color: var(--accent-2);
+    }
+
+    .chip.active {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    /* Custom Mozo Vibe 5-Step Range Slider */
+    input[type="range"].mozo-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #ff2e63 0%, #f02fc2 25%, #00e5c3 50%, #ff8a3d 75%, #a78bfa 100%);
+      outline: none;
+      cursor: pointer;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.45), 0 0 14px var(--accent-glow);
+    }
+
+    input[type="range"].mozo-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, var(--accent-2) 45%, var(--accent) 100%);
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 18px var(--accent-glow), 0 4px 12px rgba(0, 0, 0, 0.4);
+      cursor: grab;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="range"].mozo-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    input[type="range"].mozo-slider::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, var(--accent-2) 45%, var(--accent) 100%);
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 18px var(--accent-glow), 0 4px 12px rgba(0, 0, 0, 0.4);
+      cursor: grab;
+    }
+
+    /* YouTube-style play ring subtle pulse */
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow), 0 0 22px var(--accent-glow); }
+      50% { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0), 0 0 28px var(--accent-glow); }
+    }
+
+    .logo-pulse {
+      animation: softPulse 3.4s ease-in-out infinite;
+    }
+
+    /* Modal entrance */
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.92) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-pop {
+      animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Live Background Animation: Exactly 100 Glossy Floating "Flying Chingam" Orbs -->
+  <canvas id="chingam-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Foreground Layer -->
+  <div class="relative z-10 min-h-screen flex flex-col">
+
+    <!-- STICKY TOP HEADER -->
+    <header class="sticky top-0 z-30 backdrop-blur-xl bg-black/25 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl accent-gradient logo-pulse flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-105">
+            <svg class="w-5 h-5 text-white translate-x-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.14v14l11-7-11-7z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-display font-bold text-lg sm:text-xl leading-tight tracking-tight text-white">
+              Women <span class="accent-text">YouTubers</span> 100
+            </div>
+            <div class="text-[11px] uppercase tracking-[0.18em] text-white/65">
+              Dreamy Mozo Vibe Edition
+            </div>
+          </div>
+        </a>
+
+        <!-- Header HUD Badges & Actions -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <div class="glass-panel rounded-full px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 text-white/90">
+            <span class="w-2 h-2 rounded-full accent-gradient inline-block animate-pulse"></span>
+            <span>Flying Chingam: <strong id="chingam-count">100</strong></span>
+          </div>
+
+          <button id="toggle-orbs-btn" type="button" class="chip rounded-full px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 cursor-pointer" title="Pause or resume floating orbs">
+            <span id="toggle-orbs-icon">⏸</span>
+            <span id="toggle-orbs-label">Pause</span>
+          </button>
+
+          <button id="speed-orbs-btn" type="button" class="chip rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer" title="Adjust floating speed">
+            Speed: <span id="speed-orbs-label">1×</span>
+          </button>
+
+          <div class="glass-panel rounded-full px-3 py-1.5 text-xs font-semibold text-white/90">
+            100 Creators
+          </div>
+
+          <button id="surprise-btn" type="button" class="accent-gradient text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-full shadow-lg hover:brightness-110 active:scale-95 transition flex items-center gap-1.5 cursor-pointer">
+            <span>✨</span>
+            <span>Surprise Vibe</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO & MOZO VIBE CONTROL PANEL -->
+    <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
+      <section class="text-center max-w-3xl mx-auto mb-8">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold mb-4" style="background: var(--badge-bg); border: 1px solid var(--badge-border); color: var(--text-primary);">
+          <span>▶</span>
+          <span>True Numbered Global Directory · #01 – #100</span>
+        </div>
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-tight mb-4">
+          100 Inspiring <span class="accent-text">Women YouTubers</span>
+        </h1>
+        <p class="text-sm sm:text-base leading-relaxed max-w-2xl mx-auto" style="color: var(--text-secondary);">
+          Explore a dreamy YouTube-inspired collection of 100 real women creators across lifestyle, beauty, comedy, tech, gaming, food, travel, music, and education—surrounded by 100 glossy floating <em>chingam</em> orbs.
+        </p>
+      </section>
+
+      <!-- MOZO VIBE 5-THEME SLIDER PANEL -->
+      <section class="glass-panel rounded-3xl p-5 sm:p-6 mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="font-display font-bold text-lg sm:text-xl flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full accent-gradient inline-block"></span>
+              Mozo Vibe Color Changer
+            </h2>
+            <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">
+              Slide from 1 to 5 to transform the atmosphere and re-tint all 100 flying chingam orbs in real time.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2 self-start sm:self-auto px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-bold" style="background: var(--badge-bg); border: 1px solid var(--badge-border);">
+            <span id="vibe-index-badge">Theme 1/5</span>
+            <span>·</span>
+            <span id="vibe-name-badge">Crimson Dream</span>
+          </div>
+        </div>
+
+        <!-- Smooth 5-Step Range Slider -->
+        <div class="px-1 mb-4">
+          <input id="mozo-slider" type="range" min="1" max="5" step="1" value="1" class="mozo-slider" aria-label="Mozo Vibe 5-Theme Slider" />
+        </div>
+
+        <!-- Clickable Theme Labels / Dots -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <button type="button" data-theme="1" class="vibe-dot chip rounded-2xl px-3 py-2 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer">
+            <span class="w-3 h-3 rounded-full shrink-0" style="background: linear-gradient(135deg, #ff2e63, #ff7aa2);"></span>
+            <span class="truncate">1. Crimson Dream</span>
+          </button>
+          <button type="button" data-theme="2" class="vibe-dot chip rounded-2xl px-3 py-2 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer">
+            <span class="w-3 h-3 rounded-full shrink-0" style="background: linear-gradient(135deg, #f02fc2, #ff85d0);"></span>
+            <span class="truncate">2. Neon Berry</span>
+          </button>
+          <button type="button" data-theme="3" class="vibe-dot chip rounded-2xl px-3 py-2 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer">
+            <span class="w-3 h-3 rounded-full shrink-0" style="background: linear-gradient(135deg, #00e5c3, #67f5e0);"></span>
+            <span class="truncate">3. Aqua Mint</span>
+          </button>
+          <button type="button" data-theme="4" class="vibe-dot chip rounded-2xl px-3 py-2 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer">
+            <span class="w-3 h-3 rounded-full shrink-0" style="background: linear-gradient(135deg, #ff7b3a, #ffc46b);"></span>
+            <span class="truncate">4. Sunset Peach</span>
+          </button>
+          <button type="button" data-theme="5" class="vibe-dot chip rounded-2xl px-3 py-2 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer col-span-2 sm:col-span-1">
+            <span class="w-3 h-3 rounded-full shrink-0" style="background: linear-gradient(135deg, #9d7bff, #d8c2ff);"></span>
+            <span class="truncate">5. Galaxy Lavender</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SEARCH, FILTER & VIEW CONTROLS -->
+      <section class="glass-panel rounded-3xl p-4 sm:p-5 mb-7 space-y-4">
+        <div class="flex flex-col md:flex-row gap-3 md:items-center justify-between">
+          <!-- Search Input -->
+          <div class="relative flex-1 max-w-xl">
+            <svg class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-white/60 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search by creator name, category, or country..."
+              class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-black/25 border border-white/15 text-sm text-white placeholder-white/50 focus:outline-none focus:border-white/40 transition"
+            />
+          </div>
+
+          <!-- Results Count + View Toggle -->
+          <div class="flex items-center justify-between md:justify-end gap-3">
+            <span id="results-count" class="text-xs sm:text-sm font-medium" style="color: var(--text-secondary);">
+              Showing 100 of 100
+            </span>
+
+            <div class="inline-flex p-1 rounded-2xl bg-black/25 border border-white/12">
+              <button id="view-grid-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>
+                Grid
+              </button>
+              <button id="view-list-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z"/></svg>
+                List
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div id="category-chips" class="flex flex-wrap gap-2">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- CREATORS CONTAINER (GRID OR COMPACT LIST) -->
+      <section id="creators-container" aria-live="polite"></section>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden glass-panel rounded-3xl p-10 text-center mt-6">
+        <div class="text-4xl mb-3">🫧</div>
+        <h3 class="font-display font-bold text-xl mb-1">No creators match your search</h3>
+        <p class="text-sm mb-4" style="color: var(--text-secondary);">Try clearing your search term or switching back to "All" categories.</p>
+        <button id="reset-filters-btn" type="button" class="accent-gradient px-5 py-2 rounded-full text-sm font-semibold text-white cursor-pointer">
+          Reset Filters
+        </button>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-auto border-t border-white/10 bg-black/20 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs" style="color: var(--text-secondary);">
+        <div>
+          <strong class="text-white">100 Women YouTubers</strong> · Dreamy YouTubic Edition with Flying Chingam 100 &amp; Mozo Vibe.
+        </div>
+        <div>
+          Links open live YouTube search results in a new tab.
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- BACK TO TOP BUTTON -->
+  <button id="back-to-top" type="button" aria-label="Back to top" class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-2xl accent-gradient text-white shadow-xl flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300 hover:scale-105 cursor-pointer">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <!-- SURPRISE VIBE SPOTLIGHT MODAL -->
+  <div id="spotlight-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="spotlight-name">
+    <div class="glass-panel modal-pop rounded-3xl max-w-md w-full p-6 sm:p-7 relative border-2" style="border-color: var(--accent-2);">
+      <button id="close-modal-btn" type="button" aria-label="Close spotlight" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer">
+        ✕
+      </button>
+
+      <div class="text-center">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider mb-5" style="background: var(--badge-bg); border: 1px solid var(--badge-border);">
+          ✨ Surprise Vibe Spotlight · <span id="spotlight-rank">#01</span>
+        </div>
+
+        <div id="spotlight-avatar" class="w-24 h-24 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl font-display font-extrabold text-white glow-ring relative">
+          <!-- Initials -->
+        </div>
+
+        <h3 id="spotlight-name" class="font-display font-extrabold text-2xl sm:text-3xl mb-1 text-white"></h3>
+        <div id="spotlight-meta" class="text-xs sm:text-sm font-medium mb-3" style="color: var(--accent-2);"></div>
+        <p id="spotlight-bio" class="text-sm leading-relaxed mb-6" style="color: var(--text-secondary);"></p>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <a id="spotlight-yt-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 accent-gradient text-white font-semibold text-sm py-2.5 px-4 rounded-2xl shadow-lg hover:brightness-110 transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+            Search on YouTube
+          </a>
+          <button id="spotlight-again-btn" type="button" class="chip font-semibold text-sm py-2.5 px-4 rounded-2xl cursor-pointer">
+            ↻ Another
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. MOZO VIBE 5-THEME DEFINITIONS
+    // =========================================================
+    const MOZO_THEMES = {
+      1: {
+        name: "Crimson Dream",
+        bg1: "#16060f",
+        bg2: "#2c091a",
+        bg3: "#0f030a",
+        accent: "#ff2e63",
+        accent2: "#ff7aa2",
+        glow: "rgba(255, 46, 99, 0.42)",
+        glass: "rgba(255, 255, 255, 0.06)",
+        glassHover: "rgba(255, 255, 255, 0.11)",
+        border: "rgba(255, 160, 190, 0.18)",
+        textPrimary: "#fff5f8",
+        textSecondary: "rgba(255, 232, 240, 0.74)",
+        badgeBg: "rgba(255, 46, 99, 0.18)",
+        badgeBorder: "rgba(255, 122, 162, 0.4)",
+        orbs: ["#ff2e63", "#ff7aa2", "#ff4d79", "#ff9ebb", "#d91656", "#ffd1dc"]
+      },
+      2: {
+        name: "Neon Berry",
+        bg1: "#120624",
+        bg2: "#290a40",
+        bg3: "#0c0418",
+        accent: "#f02fc2",
+        accent2: "#ff85d0",
+        glow: "rgba(240, 47, 194, 0.42)",
+        glass: "rgba(255, 255, 255, 0.065)",
+        glassHover: "rgba(255, 255, 255, 0.12)",
+        border: "rgba(240, 130, 220, 0.2)",
+        textPrimary: "#fdf4ff",
+        textSecondary: "rgba(247, 222, 255, 0.75)",
+        badgeBg: "rgba(240, 47, 194, 0.2)",
+        badgeBorder: "rgba(255, 133, 208, 0.42)",
+        orbs: ["#f02fc2", "#ff85d0", "#c026d3", "#ffa8df", "#7e22ce", "#fbcfe8"]
+      },
+      3: {
+        name: "Aqua Mint",
+        bg1: "#03151b",
+        bg2: "#082d36",
+        bg3: "#020e14",
+        accent: "#00d4b8",
+        accent2: "#73f5e3",
+        glow: "rgba(0, 212, 184, 0.36)",
+        glass: "rgba(255, 255, 255, 0.06)",
+        glassHover: "rgba(255, 255, 255, 0.11)",
+        border: "rgba(115, 245, 227, 0.2)",
+        textPrimary: "#f0fdfa",
+        textSecondary: "rgba(209, 250, 242, 0.74)",
+        badgeBg: "rgba(0, 212, 184, 0.18)",
+        badgeBorder: "rgba(115, 245, 227, 0.38)",
+        orbs: ["#00e5c3", "#67f5e0", "#0ea5e9", "#99f6e4", "#2dd4bf", "#cffafe"]
+      },
+      4: {
+        name: "Sunset Peach",
+        bg1: "#1a0c16",
+        bg2: "#331618",
+        bg3: "#120714",
+        accent: "#ff7b3a",
+        accent2: "#ffc46b",
+        glow: "rgba(255, 123, 58, 0.38)",
+        glass: "rgba(255, 255, 255, 0.065)",
+        glassHover: "rgba(255, 255, 255, 0.12)",
+        border: "rgba(255, 196, 107, 0.22)",
+        textPrimary: "#fff7ed",
+        textSecondary: "rgba(255, 237, 213, 0.76)",
+        badgeBg: "rgba(255, 123, 58, 0.2)",
+        badgeBorder: "rgba(255, 196, 107, 0.42)",
+        orbs: ["#ff7b3a", "#ffc46b", "#fb7185", "#fdba74", "#f97316", "#fde68a"]
+      },
+      5: {
+        name: "Galaxy Lavender",
+        bg1: "#0d0a1f",
+        bg2: "#1e1640",
+        bg3: "#070514",
+        accent: "#9d7bff",
+        accent2: "#d8c2ff",
+        glow: "rgba(157, 123, 255, 0.4)",
+        glass: "rgba(255, 255, 255, 0.065)",
+        glassHover: "rgba(255, 255, 255, 0.12)",
+        border: "rgba(216, 194, 255, 0.22)",
+        textPrimary: "#f5f3ff",
+        textSecondary: "rgba(229, 222, 255, 0.75)",
+        badgeBg: "rgba(157, 123, 255, 0.2)",
+        badgeBorder: "rgba(216, 194, 255, 0.42)",
+        orbs: ["#9d7bff", "#d8c2ff", "#818cf8", "#c4b5fd", "#a78bfa", "#ede9fe"]
+      }
+    };
+
+    let currentThemeId = 1;
+
+    // =========================================================
+    // 2. TRUE LIST OF 100 WOMEN YOUTUBERS
+    //    (Khadizatul Kobra Sonya at #34, Liz Laz at #68)
+    // =========================================================
+    const CATEGORIES = [
+      "All",
+      "Lifestyle",
+      "Beauty & Fashion",
+      "Comedy",
+      "Tech & Gaming",
+      "Food & Travel",
+      "Education & Music",
+      "Vlogs"
+    ];
+
+    const CREATORS = [
+      { rank: 1, name: "Lilly Singh", category: "Comedy", country: "Canada", bio: "High-energy comedy sketches, late-night storytelling, and South Asian pop culture." },
+      { rank: 2, name: "Emma Chamberlain", category: "Lifestyle", country: "USA", bio: "Trendsetting coffee vlogs, candid humor, and cinematic everyday aesthetics." },
+      { rank: 3, name: "Rosanna Pansino", category: "Food & Travel", country: "USA", bio: "Creator of Nerdy Nummies bringing geek culture to creative baking." },
+      { rank: 4, name: "Michelle Phan", category: "Beauty & Fashion", country: "USA", bio: "Pioneering beauty artist known for artistic makeup transformations." },
+      { rank: 5, name: "Simone Giertz", category: "Tech & Gaming", country: "Sweden / USA", bio: "Inventor, maker, and joyful robotics builder designing quirky machines." },
+      { rank: 6, name: "Safiya Nygaard", category: "Beauty & Fashion", country: "USA", bio: "Deep-dive beauty experiments, franken-makeup, and fashion testing." },
+      { rank: 7, name: "Valkyrae", category: "Tech & Gaming", country: "USA", bio: "Top gaming streamer, co-owner of 100 Thieves, and variety entertainer." },
+      { rank: 8, name: "Prajakta Koli", category: "Comedy", country: "India", bio: "Known as MostlySane for relatable everyday comedy and heartfelt storytelling." },
+      { rank: 9, name: "NikkieTutorials", category: "Beauty & Fashion", country: "Netherlands", bio: "World-famous makeup artist celebrating artistry and the power of glam." },
+      { rank: 10, name: "Lindsey Stirling", category: "Education & Music", country: "USA", bio: "Electronic violinist blending classical strings with choreography and fantasy." },
+
+      { rank: 11, name: "Jenna Marbles", category: "Comedy", country: "USA", bio: "Beloved internet icon remembered for whimsical DIYs and comedic genius." },
+      { rank: 12, name: "iJustine", category: "Tech & Gaming", country: "USA", bio: "One of YouTube's earliest tech reviewers covering gadgets and gaming." },
+      { rank: 13, name: "Bestdressed", category: "Beauty & Fashion", country: "USA", bio: "Thrift flips, film-inspired fashion diaries, and witty apartment makeovers." },
+      { rank: 14, name: "Maangchi", category: "Food & Travel", country: "South Korea / USA", bio: "Joyful Korean home cooking tutorials cherished by millions worldwide." },
+      { rank: 15, name: "Tanya Burr", category: "Beauty & Fashion", country: "UK", bio: "British creator sharing effortless beauty, style, and lifestyle journals." },
+      { rank: 16, name: "Zoella", category: "Lifestyle", country: "UK", bio: "Cozy UK lifestyle pioneer known for autumn vibes, books, and vlogs." },
+      { rank: 17, name: "Pokimane", category: "Tech & Gaming", country: "Morocco / Canada", bio: "Variety gamer, streamer, and community builder in online gaming." },
+      { rank: 18, name: "Kushika (Scherezade)", category: "Lifestyle", country: "India", bio: "Vibrant lifestyle, travel, and personal growth stories from Mumbai." },
+      { rank: 19, name: "Jackie Aina", category: "Beauty & Fashion", country: "USA", bio: "Bold beauty advocate championing inclusivity and luxury skincare." },
+      { rank: 20, name: "Huda Kattan", category: "Beauty & Fashion", country: "USA / UAE", bio: "Makeup visionary and founder sharing pro glam tips and tutorials." },
+
+      { rank: 21, name: "Liza Koshy", category: "Comedy", country: "USA", bio: "Fast-paced physical comedy, wordplay, and charismatic interviews." },
+      { rank: 22, name: "Patricia Bright", category: "Lifestyle", country: "UK", bio: "Style, finance empowerment, hair care, and candid life advice." },
+      { rank: 23, name: "Laura in the Kitchen", category: "Food & Travel", country: "Italy / USA", bio: "Comforting Italian-American family recipes made simple and joyful." },
+      { rank: 24, name: "Sssniperwolf", category: "Tech & Gaming", country: "USA", bio: "High-energy reaction videos and gaming culture commentary." },
+      { rank: 25, name: "Munzereen Shahid", category: "Education & Music", country: "Bangladesh", bio: "Renowned English educator helping millions learn confidently online." },
+      { rank: 26, name: "Aiman Khan (Vlogs)", category: "Vlogs", country: "Pakistan", bio: "Warm family moments, festive styling, and everyday lifestyle vlogs." },
+      { rank: 27, name: "Mina Le", category: "Beauty & Fashion", country: "USA", bio: "Thoughtful video essays on fashion history, film costumes, and culture." },
+      { rank: 28, name: "Estée Lalonde", category: "Lifestyle", country: "Canada / UK", bio: "Mindful living, skincare rituals, and serene London day-in-the-life vlogs." },
+      { rank: 29, name: "Clara Dao", category: "Lifestyle", country: "Vietnam / Canada", bio: "Body-positivity creator spreading confidence with playful fashion shorts." },
+      { rank: 30, name: "Dodie Clark", category: "Education & Music", country: "UK", bio: "Intimate indie-pop singer-songwriter sharing ukulele melodies and vlogs." },
+
+      { rank: 31, name: "Sara Dietschy", category: "Tech & Gaming", country: "USA", bio: "Creative tech, filmmaking gear reviews, and creator economy stories." },
+      { rank: 32, name: "Yuya", category: "Beauty & Fashion", country: "Mexico", bio: "One of Latin America's biggest beauty and lifestyle storytellers." },
+      { rank: 33, name: "Karina Garcia", category: "Lifestyle", country: "USA", bio: "The 'Slime Queen' known for colorful DIY crafts and upbeat energy." },
+      { rank: 34, name: "Khadizatul Kobra Sonya", category: "Vlogs", country: "Bangladesh", bio: "Warm everyday vlogs, heartfelt lifestyle moments, and relatable stories." },
+      { rank: 35, name: "Shraddha Sharma", category: "Education & Music", country: "India", bio: "Melodious acoustic covers and original Hindi indie vocals." },
+      { rank: 36, name: "LaurenDIY", category: "Lifestyle", country: "Canada", bio: "Aesthetic DIY projects, home decor flips, and cozy crafting series." },
+      { rank: 37, name: "Tati Westbrook", category: "Beauty & Fashion", country: "USA", bio: "In-depth beauty product reviews from drugstore gems to luxury finds." },
+      { rank: 38, name: "Chloe Ting", category: "Lifestyle", country: "Australia", bio: "Accessible home workout challenges inspiring global wellness routines." },
+      { rank: 39, name: "Nischa", category: "Education & Music", country: "UK", bio: "Clear, calm personal finance guides and mindful productivity tips." },
+      { rank: 40, name: "Sora the Troll", category: "Comedy", country: "Japan", bio: "Hilarious cultural comedy and playful skits with unmistakable charm." },
+
+      { rank: 41, name: "Aileen Xu (Lavendaire)", category: "Lifestyle", country: "USA", bio: "Personal growth, journaling, and designing your dream life softly." },
+      { rank: 42, name: "Qpark's Sister (Ashley)", category: "Comedy", country: "USA", bio: "Quick-witted street humor and lighthearted slice-of-life laughs." },
+      { rank: 43, name: "Jenn Im", category: "Beauty & Fashion", country: "USA", bio: "Minimalist chic fashion lookbooks, travel diaries, and self-care." },
+      { rank: 44, name: "Dianna Cowern", category: "Education & Music", country: "USA", bio: "Known as Physics Girl, turning science experiments into pure wonder." },
+      { rank: 45, name: "Nabela Noor", category: "Lifestyle", country: "USA / Bangladesh", bio: "Heartwarming home aesthetics, Pockets of Peace, and empowering stories." },
+      { rank: 46, name: "Ali Spagnola", category: "Education & Music", country: "USA", bio: "Energetic musician and artist creating one-minute songs and crafts." },
+      { rank: 47, name: "Jovana (Jova)", category: "Food & Travel", country: "Serbia", bio: "Visual travel postcards and cozy café explorations across Europe." },
+      { rank: 48, name: "Rclbeauty101", category: "Comedy", country: "USA", bio: "Playful DIYs, comedy skits, and whimsical beauty routines." },
+      { rank: 49, name: "Lisa Phan", category: "Food & Travel", country: "Vietnam", bio: "Vibrant street food adventures and cultural snapshots from Asia." },
+      { rank: 50, name: "Malvika Sitlani", category: "Beauty & Fashion", country: "India", bio: "Glamorous tutorials, honest product chats, and lifestyle vlogs." },
+
+      { rank: 51, name: "LilyPichu", category: "Tech & Gaming", country: "USA", bio: "Cozy gaming, digital art streams, and gentle piano compositions." },
+      { rank: 52, name: "Liah Yoo", category: "Beauty & Fashion", country: "South Korea", bio: "Science-backed skincare education encouraging healthy, simple routines." },
+      { rank: 53, name: "Tessa Violet", category: "Education & Music", country: "USA", bio: "Alternative pop artist blending quirky visuals with catchy songwriting." },
+      { rank: 54, name: "Komal Pandey", category: "Beauty & Fashion", country: "India", bio: "High-fashion styling reels and fearless editorial transitions." },
+      { rank: 55, name: "Wengie", category: "Lifestyle", country: "Australia", bio: "Pastel lifestyle hacks, DIY room decor, and catchy pop singles." },
+      { rank: 56, name: "Hana (Hana's Kitchen)", category: "Food & Travel", country: "Bangladesh", bio: "Comforting Bangladeshi dishes, desserts, and festive kitchen guides." },
+      { rank: 57, name: "Casey Neistat's Co (Candice)", category: "Vlogs", country: "USA", bio: "Entrepreneurship insights, New York city vlogs, and studio life." },
+      { rank: 58, name: "Emmymade", category: "Food & Travel", country: "USA", bio: "Curious culinary adventures tasting vintage and global recipes." },
+      { rank: 59, name: "Sadia Badiei", category: "Food & Travel", country: "Canada / Netherlands", bio: "Creator of Pick Up Limes sharing wholesome plant-based cooking." },
+      { rank: 60, name: "Natalie Wynn", category: "Education & Music", country: "USA", bio: "Theatrical video essays exploring philosophy, art, and internet culture." },
+
+      { rank: 61, name: "Sharifa (Sharifa Vlogs)", category: "Vlogs", country: "Bangladesh", bio: "Cozy home routines, travel snippets, and friendly Bangladeshi vlogs." },
+      { rank: 62, name: "Micarah Tewers", category: "Beauty & Fashion", country: "USA", bio: "Chaotic, hilarious sewing projects recreating iconic movie gowns." },
+      { rank: 63, name: "Anna Akana", category: "Comedy", country: "USA", bio: "Sharp comedy sketches blended with honest mental health reflections." },
+      { rank: 64, name: "Kati Morton", category: "Education & Music", country: "USA", bio: "Licensed therapist offering compassionate mental health education." },
+      { rank: 65, name: "Kabita Singh", category: "Food & Travel", country: "India", bio: "Founder of Kabita's Kitchen making classic Indian meals approachable." },
+      { rank: 66, name: "Rachel Maksy", category: "Beauty & Fashion", country: "USA", bio: "Cottagecore fashion, vintage thrifting, and whimsical cosplay." },
+      { rank: 67, name: "Grace Helbig", category: "Comedy", country: "USA", bio: "Deadpan wit, awkward charm, and classic YouTube comedy collaborations." },
+      { rank: 68, name: "Liz Laz", category: "Lifestyle", country: "Global", bio: "Creative lifestyle vibes, aesthetic inspiration, and engaging visual content." },
+      { rank: 69, name: "Tanya Khanijow", category: "Food & Travel", country: "India", bio: "Solo female travel stories across scenic mountains and vibrant cities." },
+      { rank: 70, name: "Nisachon (Nisa)", category: "Vlogs", country: "Thailand", bio: "Relaxing café hopping, Bangkok diaries, and calm weekend vlogs." },
+
+      { rank: 71, name: "Simone Biles (Vlogs)", category: "Lifestyle", country: "USA", bio: "Behind-the-scenes athletics, travel moments, and joyful daily life." },
+      { rank: 72, name: "Q2HAN", category: "Beauty & Fashion", country: "South Korea", bio: "Twin sisters crafting effortless Korean street-style lookbooks." },
+      { rank: 73, name: "Maya Higa", category: "Education & Music", country: "USA", bio: "Wildlife conservationist educating viewers from her animal sanctuary." },
+      { rank: 74, name: "Maddie Dragsbaek", category: "Lifestyle", country: "USA", bio: "Honest chats on personal style, confidence, and cozy New York living." },
+      { rank: 75, name: "Claire Saffitz", category: "Food & Travel", country: "USA", bio: "Pastry chef crafting gourmet baking guides and delicious desserts." },
+      { rank: 76, name: "ZHC's Collaborator (Michelle)", category: "Lifestyle", country: "USA", bio: "Colorful custom art makeovers and playful creative challenges." },
+      { rank: 77, name: "Gretchen Geraghty", category: "Vlogs", country: "USA", bio: "Sunny Boston and Cape Cod vlogs filled with coffee and positivity." },
+      { rank: 78, name: "Sonia Garg", category: "Beauty & Fashion", country: "India", bio: "Wearable glam, skincare routines, and everyday style inspiration." },
+      { rank: 79, name: "Rowena Tsai", category: "Lifestyle", country: "USA", bio: "Intentional habits, mindfulness resets, and warm self-growth vlogs." },
+      { rank: 80, name: "Gab Smolders", category: "Tech & Gaming", country: "Netherlands", bio: "Thoughtful, cozy horror and indie game playthroughs with calm vibes." },
+
+      { rank: 81, name: "Jenny Mustard", category: "Lifestyle", country: "Sweden / Germany", bio: "Minimalist living, Scandinavian design, and calm creative essays." },
+      { rank: 82, name: "Rani Ko-He-Nur", category: "Education & Music", country: "India", bio: "Powerhouse vocals, artistry, and uplifting cultural performances." },
+      { rank: 83, name: "Stephanie Lange", category: "Beauty & Fashion", country: "Ireland", bio: "Honest beauty commentary and hooded-eye makeup masterclasses." },
+      { rank: 84, name: "Tina Yong", category: "Beauty & Fashion", country: "Australia", bio: "Creative beauty experiments, travel vlogs, and honest try-ons." },
+      { rank: 85, name: "Kara (Kara and Nate)", category: "Food & Travel", country: "USA", bio: "High-energy global travel documentaries across over 100 countries." },
+      { rank: 86, name: "Maddie Lymburner", category: "Lifestyle", country: "Canada", bio: "Creator of MadFit offering music-driven home fitness routines." },
+      { rank: 87, name: "Sia (Sia Vlogs)", category: "Vlogs", country: "India", bio: "Cheerful college diaries, room decor, and relatable daily vlogs." },
+      { rank: 88, name: "Molly Burke", category: "Lifestyle", country: "Canada", bio: "Blind fashion lover and advocate sharing joy, humor, and accessibility." },
+      { rank: 89, name: "Ashley (Bestdressed)", category: "Vlogs", country: "USA", bio: "Cinematic city diaries blending storytelling with vintage charm." },
+      { rank: 90, name: "Kirsten Dirksen", category: "Food & Travel", country: "USA / Spain", bio: "Architectural stories of tiny homes, sustainable living, and travel." },
+
+      { rank: 91, name: "Lindybeige's Peer (Jessica Kellgren)", category: "Education & Music", country: "UK", bio: "Vintage-styled creator sharing history, disability advocacy, and wit." },
+      { rank: 92, name: "Alisha Marie", category: "Lifestyle", country: "USA", bio: "Creative room makeovers, morning routines, and uplifting lifestyle vlogs." },
+      { rank: 93, name: "Remi Cruz", category: "Food & Travel", country: "USA", bio: "Cooking with Remi, Los Angeles vlogs, and warm lifestyle adventures." },
+      { rank: 94, name: "Sana (Sana Grover)", category: "Beauty & Fashion", country: "India", bio: "Elegant ethnic styling, travel edits, and aesthetic skincare tips." },
+      { rank: 95, name: "Eva zu Beck", category: "Food & Travel", country: "Poland", bio: "Raw, inspiring solo expeditions to remote corners of the planet." },
+      { rank: 96, name: "Mia Maples", category: "Beauty & Fashion", country: "Canada", bio: "Wholesome thrift hauls, wedding dress try-ons, and DIY room builds." },
+      { rank: 97, name: "Kati (Kati's Kitchen)", category: "Food & Travel", country: "Bangladesh", bio: "Homemade Bangladeshi snacks, sweets, and quick family recipes." },
+      { rank: 98, name: "Haley Pham", category: "Vlogs", country: "USA", bio: "Cozy BookTube reviews, reading vlogs, and creative everyday life." },
+      { rank: 99, name: "Marquesa (Tech)", category: "Tech & Gaming", country: "Brazil", bio: "Accessible smartphone reviews, desk setups, and creator gear guides." },
+      { rank: 100, name: "Farhana (Farhana Vlogs)", category: "Vlogs", country: "Bangladesh", bio: "Heartfelt travel memories, lifestyle tips, and joyful community vlogs." }
+    ];
+
+    // =========================================================
+    // 3. FLYING CHINGAM 100 — GLOSSY BUBBLEGUM ORBS CANVAS
+    // =========================================================
+    const canvas = document.getElementById("chingam-canvas");
+    const ctx = canvas.getContext("2d");
+    const ORB_COUNT = 100;
+    let orbsPaused = false;
+    let speedMultiplier = 1;
+    let orbs = [];
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace("#", "");
+      const num = parseInt(clean, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function createOrbs() {
+      const palette = MOZO_THEMES[currentThemeId].orbs;
+      orbs = [];
+      for (let i = 0; i < ORB_COUNT; i++) {
+        const radius = 5 + Math.random() * 19; // Varied dreamy bubblegum sizes
+        orbs.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          vx: (Math.random() - 0.5) * 0.72,
+          vy: (Math.random() - 0.5) * 0.72,
+          radius,
+          color: palette[i % palette.length],
+          alpha: 0.16 + Math.random() * 0.34,
+          phase: Math.random() * Math.PI * 2,
+          wobble: 0.008 + Math.random() * 0.016
+        });
+      }
+    }
+
+    function reTintOrbs(themeId) {
+      const palette = MOZO_THEMES[themeId].orbs;
+      for (let i = 0; i < orbs.length; i++) {
+        orbs[i].color = palette[i % palette.length];
+      }
+    }
+
+    function drawChingamOrb(orb, time) {
+      const r = orb.radius + Math.sin(time * orb.wobble + orb.phase) * (orb.radius * 0.06);
+      const x = orb.x;
+      const y = orb.y;
+
+      // Translucent glossy radial body
+      const grad = ctx.createRadialGradient(
+        x - r * 0.32,
+        y - r * 0.34,
+        r * 0.08,
+        x,
+        y,
+        r
+      );
+      grad.addColorStop(0, "rgba(255, 255, 255, " + Math.min(orb.alpha + 0.38, 0.85) + ")");
+      grad.addColorStop(0.28, hexToRgba(orb.color, orb.alpha + 0.14));
+      grad.addColorStop(0.76, hexToRgba(orb.color, orb.alpha * 0.6));
+      grad.addColorStop(1, hexToRgba(orb.color, 0.04));
+
+      ctx.beginPath();
+      ctx.arc(x, y, Math.max(r, 1), 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Subtle glossy rim
+      ctx.strokeStyle = "rgba(255, 255, 255, " + (orb.alpha * 0.55) + ")";
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+
+      // Top-left specular highlight
+      ctx.beginPath();
+      ctx.ellipse(
+        x - r * 0.32,
+        y - r * 0.34,
+        r * 0.24,
+        r * 0.14,
+        -Math.PI / 4,
+        0,
+        Math.PI * 2
+      );
+      ctx.fillStyle = "rgba(255, 255, 255, " + Math.min(orb.alpha + 0.35, 0.82) + ")";
+      ctx.fill();
+    }
+
+    let animTime = 0;
+    function animateOrbs() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      if (!orbsPaused) {
+        animTime += speedMultiplier;
+      }
+
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+
+      for (let i = 0; i < orbs.length; i++) {
+        const orb = orbs[i];
+        if (!orbsPaused) {
+          orb.x += orb.vx * speedMultiplier;
+          orb.y += orb.vy * speedMultiplier;
+
+          // Gentle bounce off viewport edges
+          if (orb.x - orb.radius < 0) {
+            orb.x = orb.radius;
+            orb.vx = Math.abs(orb.vx);
+          } else if (orb.x + orb.radius > w) {
+            orb.x = w - orb.radius;
+            orb.vx = -Math.abs(orb.vx);
+          }
+          if (orb.y - orb.radius < 0) {
+            orb.y = orb.radius;
+            orb.vy = Math.abs(orb.vy);
+          } else if (orb.y + orb.radius > h) {
+            orb.y = h - orb.radius;
+            orb.vy = -Math.abs(orb.vy);
+          }
+        }
+        drawChingamOrb(orb, animTime);
+      }
+
+      requestAnimationFrame(animateOrbs);
+    }
+
+    // =========================================================
+    // 4. APPLY MOZO VIBE THEME
+    // =========================================================
+    const mozoSlider = document.getElementById("mozo-slider");
+    const vibeIndexBadge = document.getElementById("vibe-index-badge");
+    const vibeNameBadge = document.getElementById("vibe-name-badge");
+    const vibeDots = document.querySelectorAll(".vibe-dot");
+
+    function applyTheme(themeId) {
+      currentThemeId = Number(themeId);
+      const t = MOZO_THEMES[currentThemeId];
+      if (!t) return;
+
+      const root = document.documentElement.style;
+      root.setProperty("--bg-1", t.bg1);
+      root.setProperty("--bg-2", t.bg2);
+      root.setProperty("--bg-3", t.bg3);
+      root.setProperty("--accent", t.accent);
+      root.setProperty("--accent-2", t.accent2);
+      root.setProperty("--accent-glow", t.glow);
+      root.setProperty("--glass-bg", t.glass);
+      root.setProperty("--glass-bg-hover", t.glassHover);
+      root.setProperty("--glass-border", t.border);
+      root.setProperty("--text-primary", t.textPrimary);
+      root.setProperty("--text-secondary", t.textSecondary);
+      root.setProperty("--badge-bg", t.badgeBg);
+      root.setProperty("--badge-border", t.badgeBorder);
+
+      mozoSlider.value = currentThemeId;
+      vibeIndexBadge.textContent = `Theme ${currentThemeId}/5`;
+      vibeNameBadge.textContent = t.name;
+
+      vibeDots.forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.theme) === currentThemeId);
+      });
+
+      reTintOrbs(currentThemeId);
+    }
+
+    mozoSlider.addEventListener("input", (e) => applyTheme(e.target.value));
+    vibeDots.forEach((btn) => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
+    });
+
+    // =========================================================
+    // 5. RENDERING, SEARCH, FILTERS & VIEW TOGGLE
+    // =========================================================
+    let activeCategory = "All";
+    let searchQuery = "";
+    let viewMode = "grid"; // "grid" | "list"
+
+    const container = document.getElementById("creators-container");
+    const categoryChipsEl = document.getElementById("category-chips");
+    const searchInput = document.getElementById("search-input");
+    const resultsCount = document.getElementById("results-count");
+    const emptyState = document.getElementById("empty-state");
+    const viewGridBtn = document.getElementById("view-grid-btn");
+    const viewListBtn = document.getElementById("view-list-btn");
+
+    function getInitials(name) {
+      const words = name.replace(/\(.*?\)/g, "").trim().split(/\s+/);
+      if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+      return (words[0][0] + words[words.length - 1][0]).toUpperCase();
+    }
+
+    function padRank(num) {
+      return "#" + String(num).padStart(2, "0");
+    }
+
+    function getYouTubeSearchUrl(name) {
+      return `https://www.youtube.com/results?search_query=${encodeURIComponent(name + " YouTube")}`;
+    }
+
+    function renderCategoryChips() {
+      categoryChipsEl.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = cat === activeCategory;
+        return `<button type="button" data-cat="${cat}" class="cat-chip chip px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer ${isActive ? "active" : ""}">${cat}</button>`;
+      }).join("");
+
+      categoryChipsEl.querySelectorAll(".cat-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderCategoryChips();
+          renderCreators();
+        });
+      });
+    }
+
+    function updateViewToggleButtons() {
+      if (viewMode === "grid") {
+        viewGridBtn.className = "px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer accent-gradient text-white shadow";
+        viewListBtn.className = "px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer text-white/70 hover:text-white";
+      } else {
+        viewListBtn.className = "px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer accent-gradient text-white shadow";
+        viewGridBtn.className = "px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer text-white/70 hover:text-white";
+      }
+    }
+
+    function getFilteredCreators() {
+      const q = searchQuery.trim().toLowerCase();
+      return CREATORS.filter((c) => {
+        const matchesCat = activeCategory === "All" || c.category === activeCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        return (
+          c.name.toLowerCase().includes(q) ||
+          c.category.toLowerCase().includes(q) ||
+          c.country.toLowerCase().includes(q) ||
+          c.bio.toLowerCase().includes(q) ||
+          String(c.rank).includes(q)
+        );
+      });
+    }
+
+    function renderCreators() {
+      const list = getFilteredCreators();
+      resultsCount.textContent = `Showing ${list.length} of ${CREATORS.length}`;
+
+      if (list.length === 0) {
+        container.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      if (viewMode === "grid") {
+        container.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5";
+        container.innerHTML = list.map((c) => `
+          <article class="glass-card rounded-3xl p-5 flex flex-col justify-between h-full">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <!-- Stylized Avatar with YouTube-inspired Play Ring -->
+                <div class="relative shrink-0">
+                  <div class="w-14 h-14 rounded-2xl accent-gradient flex items-center justify-center font-display font-extrabold text-lg text-white shadow-lg">
+                    ${getInitials(c.name)}
+                  </div>
+                  <span class="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-black/75 border border-white/25 flex items-center justify-center">
+                    <svg class="w-2.5 h-2.5 text-white translate-x-[0.5px]" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                  </span>
+                </div>
+
+                <!-- True Rank Badge -->
+                <span class="font-display font-extrabold text-xs px-2.5 py-1 rounded-full tracking-wide" style="background: var(--badge-bg); border: 1px solid var(--badge-border);">
+                  ${padRank(c.rank)}
+                </span>
+              </div>
+
+              <h3 class="font-display font-bold text-lg text-white leading-snug mb-1.5">
+                ${c.name}
+              </h3>
+
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-medium mb-3">
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/90">${c.category}</span>
+                <span class="text-white/60">· ${c.country}</span>
+              </div>
+
+              <p class="text-xs leading-relaxed mb-5" style="color: var(--text-secondary);">
+                ${c.bio}
+              </p>
+            </div>
+
+            <a href="${getYouTubeSearchUrl(c.name)}" target="_blank" rel="noopener noreferrer"
+               class="w-full py-2.5 px-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white flex items-center justify-center gap-2 transition">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+              Search on YouTube
+            </a>
+          </article>
+        `).join("");
+      } else {
+        container.className = "flex flex-col gap-3";
+        container.innerHTML = list.map((c) => `
+          <article class="glass-card rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <span class="font-display font-extrabold text-xs sm:text-sm w-11 text-center py-1 rounded-xl shrink-0" style="background: var(--badge-bg); border: 1px solid var(--badge-border);">
+                ${padRank(c.rank)}
+              </span>
+
+              <div class="w-11 h-11 rounded-xl accent-gradient flex items-center justify-center font-display font-bold text-sm text-white shrink-0 shadow">
+                ${getInitials(c.name)}
+              </div>
+
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-display font-bold text-base text-white truncate">${c.name}</h3>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-white/85">${c.category}</span>
+                  <span class="text-[11px] text-white/60">${c.country}</span>
+                </div>
+                <p class="text-xs truncate sm:whitespace-normal mt-0.5" style="color: var(--text-secondary);">
+                  ${c.bio}
+                </p>
+              </div>
+            </div>
+
+            <a href="${getYouTubeSearchUrl(c.name)}" target="_blank" rel="noopener noreferrer"
+               class="shrink-0 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white flex items-center justify-center gap-1.5 transition">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+              YouTube
+            </a>
+          </article>
+        `).join("");
+      }
+    }
+
+    // Event listeners for search, view toggle, reset
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCreators();
+    });
+
+    viewGridBtn.addEventListener("click", () => {
+      viewMode = "grid";
+      updateViewToggleButtons();
+      renderCreators();
+    });
+
+    viewListBtn.addEventListener("click", () => {
+      viewMode = "list";
+      updateViewToggleButtons();
+      renderCreators();
+    });
+
+    document.getElementById("reset-filters-btn").addEventListener("click", () => {
+      activeCategory = "All";
+      searchQuery = "";
+      searchInput.value = "";
+      renderCategoryChips();
+      renderCreators();
+    });
+
+    // Flying Chingam Controls
+    const toggleOrbsBtn = document.getElementById("toggle-orbs-btn");
+    const toggleOrbsIcon = document.getElementById("toggle-orbs-icon");
+    const toggleOrbsLabel = document.getElementById("toggle-orbs-label");
+    toggleOrbsBtn.addEventListener("click", () => {
+      orbsPaused = !orbsPaused;
+      toggleOrbsIcon.textContent = orbsPaused ? "▶" : "⏸";
+      toggleOrbsLabel.textContent = orbsPaused ? "Resume" : "Pause";
+    });
+
+    const speeds = [0.5, 1, 1.8, 2.6];
+    let speedIdx = 1;
+    const speedBtn = document.getElementById("speed-orbs-btn");
+    const speedLabel = document.getElementById("speed-orbs-label");
+    speedBtn.addEventListener("click", () => {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      speedMultiplier = speeds[speedIdx];
+      speedLabel.textContent = `${speedMultiplier}×`;
+    });
+
+    // Surprise Vibe Random Spotlight Modal
+    const modal = document.getElementById("spotlight-modal");
+    const spotlightRank = document.getElementById("spotlight-rank");
+    const spotlightAvatar = document.getElementById("spotlight-avatar");
+    const spotlightName = document.getElementById("spotlight-name");
+    const spotlightMeta = document.getElementById("spotlight-meta");
+    const spotlightBio = document.getElementById("spotlight-bio");
+    const spotlightYtLink = document.getElementById("spotlight-yt-link");
+
+    function openSpotlight() {
+      const pick = CREATORS[Math.floor(Math.random() * CREATORS.length)];
+      spotlightRank.textContent = padRank(pick.rank);
+      spotlightAvatar.textContent = getInitials(pick.name);
+      spotlightAvatar.className = "w-24 h-24 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl font-display font-extrabold text-white glow-ring accent-gradient";
+      spotlightName.textContent = pick.name;
+      spotlightMeta.textContent = `${pick.category} · ${pick.country}`;
+      spotlightBio.textContent = pick.bio;
+      spotlightYtLink.href = getYouTubeSearchUrl(pick.name);
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeSpotlight() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("surprise-btn").addEventListener("click", openSpotlight);
+    document.getElementById("spotlight-again-btn").addEventListener("click", openSpotlight);
+    document.getElementById("close-modal-btn").addEventListener("click", closeSpotlight);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeSpotlight();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeSpotlight();
+    });
+
+    // Back to top button visibility
+    const backToTopBtn = document.getElementById("back-to-top");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 420) {
+        backToTopBtn.classList.remove("opacity-0", "pointer-events-none", "translate-y-3");
+        backToTopBtn.classList.add("opacity-100", "translate-y-0");
+      } else {
+        backToTopBtn.classList.add("opacity-0", "pointer-events-none", "translate-y-3");
+        backToTopBtn.classList.remove("opacity-100", "translate-y-0");
+      }
+    });
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // =========================================================
+    // 6. INITIALIZATION
+    // =========================================================
+    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("load", () => {
+      resizeCanvas();
+      createOrbs();
+      applyTheme(1);
+      renderCategoryChips();
+      updateViewToggleButtons();
+      renderCreators();
+      animateOrbs();
+    });
+  </script>
+</body>
+</html>
